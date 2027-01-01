@@ -129,6 +129,16 @@ module RFuse
         end
       end
 
+      # Legacy RFuse ignored the return value of these callbacks (success unless an Errno is raised),
+      # whereas ffi-libfuse treats a negative Integer as -errno.
+      %i[mkdir unlink rmdir symlink rename link chmod chown truncate ftruncate utime
+         flush fsync fsyncdir removexattr access].each do |fuse_method|
+        define_method(fuse_method) do |*args|
+          super(*args)
+          0
+        end
+      end
+
       def init(ctx, fuse_conn_info)
         super
         self
