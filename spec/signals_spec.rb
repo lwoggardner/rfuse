@@ -40,7 +40,7 @@ describe RFuse::Fuse do
 
             pid = Process.pid
             fork_fuse(fuse) do
-                sleep 1
+                wait_for_fuse(mountpoint)
                 Process.kill("HUP", pid)
             end
             # Exitted loop, but still mounted - ie not with fusermount -u
@@ -49,13 +49,13 @@ describe RFuse::Fuse do
 
         it "exits on INT by default" do
             pid = Process.pid
-            fork_fuse(fuse) { sleep 1; Process.kill("INT",pid) }
+            fork_fuse(fuse) { wait_for_fuse(mountpoint); Process.kill("INT",pid) }
             expect(fuse).not_to be_mounted
         end
 
         it "exits on TERM by default" do
             pid = Process.pid
-            fork_fuse(fuse) { sleep 1; Process.kill("TERM",pid) }
+            fork_fuse(fuse) { wait_for_fuse(mountpoint); Process.kill("TERM",pid) }
             expect(fuse).not_to be_mounted
         end
 
@@ -71,6 +71,7 @@ describe RFuse::Fuse do
                 expect(fuse.debug?).to be(false)
 
                 fork_fuse(fuse) do
+                    wait_for_fuse(mountpoint)
                     Process.kill("USR1",pid)
                     sleep(0.1)
                     Process.kill("INT",pid)
@@ -85,6 +86,7 @@ describe RFuse::Fuse do
                 fuse.trap_signals("INT")
 
                 fork_fuse(fuse) do
+                    wait_for_fuse(mountpoint)
                     Process.kill("INT",pid)
                 end
             end

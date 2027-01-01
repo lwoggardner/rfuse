@@ -54,6 +54,14 @@ module RFuseHelper
       result.should be_success
     end
 
+    # From a forked child, block until the fuse loop has answered a request.
+    # The loop's signal traps are installed before it processes requests, so it is then safe to signal it.
+    def wait_for_fuse(mnt)
+        File.stat(mnt)
+    rescue SystemCallError
+        # any response will do
+    end
+
     def fusermount(mnt)
       until system("fusermount -u #{mnt}") #">/dev/null 2>&1")
         puts "unmount failed #{mnt}"
