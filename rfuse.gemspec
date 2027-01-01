@@ -15,9 +15,9 @@ Gem::Specification.new do |s|
   s.files       = Dir['lib/**/*.rb','*.md','LICENSE','.yardopts']
   s.require_paths = ["lib"]
 
-  s.required_ruby_version = '>= 2.7'
+  s.required_ruby_version = '>= 3.3'
 
-  s.add_dependency('ffi-libfuse', ">= 0.3.4")
+  s.add_dependency('ffi-libfuse', '>= 0.5.0')
   s.add_development_dependency("rake")
   s.add_development_dependency("rake-compiler")
   s.add_development_dependency("rspec")

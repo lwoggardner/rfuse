@@ -14,7 +14,7 @@ Existing RFuse filesystems are recommended to refactor to depend directly on
 
 ### Dependencies
 
- * Ruby 2.7+
+ * Ruby 3.3+
  * Fuse 2.8+ / Fuse 3 / MACFuse
 
 HISTORY
