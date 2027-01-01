@@ -23,6 +23,7 @@ describe RFuse::Fuse do
 
             mockfs.stub(:listxattr).with(anything(),"/myfile").and_return([ "user.one","user.two","user.large" ])
             mockfs.should_receive(:setxattr).with(anything(),"/myfile","user.three","updated",anything())
+            mockfs.should_receive(:setxattr).with(anything(),"/myfile","user.binary","a\0b".b,anything())
             mockfs.should_receive(:removexattr).with(anything(),"/myfile","user.one")
 
             mountpoint = tempmount()
@@ -36,6 +37,7 @@ describe RFuse::Fuse do
                 xattr['user.one'].should == "1"
                 xattr['user.two'].should == "2"
                 xattr['user.three']= "updated"
+                xattr['user.binary']= "a\0b"
                 xattr['xxxxx'].should be_nil
                 xattr.remove('user.one')
                 # And now with a non-ruby system #TODO. There'd be a way to guard this properly

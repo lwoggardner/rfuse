@@ -17,7 +17,7 @@ Gem::Specification.new do |s|
 
   s.required_ruby_version = '>= 3.3'
 
-  s.add_dependency('ffi-libfuse', '>= 0.5.0')
+  s.add_dependency('ffi-libfuse', '>= 0.5.1')
   s.add_development_dependency("rake")
   s.add_development_dependency("rake-compiler")
   s.add_development_dependency("rspec")
