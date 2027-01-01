@@ -1,3 +1,12 @@
+# Changelog
+
+## [2.1.0](https://github.com/lwoggardner/rfuse/compare/v2.0.0...v2.1.0) (2027-01-01)
+
+
+### Features
+
+* require Ruby 3.3+ and ffi-libfuse 0.5.0 ([835ef8c](https://github.com/lwoggardner/rfuse/commit/835ef8c07e9f9306dc2efc0621c0c7cf462a4080))
+
 2.0.0 - 2023/01 UNMAINTAINED
 -------------------
   * Uses ffi-libfuse instead of local C extension
@@ -96,4 +105,3 @@ with API breaking changes since the various 0.x.y series of rfuse and rfuse-ng
   without needing to be a subclass of RFuse::Fuse
   
   Implemented {RFuse::Stat} and {RFuse::StatVfs} helper classes
-
