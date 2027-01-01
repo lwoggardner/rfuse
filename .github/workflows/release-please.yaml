@@ -5,7 +5,7 @@ name: Release Please
 on:
   push:
     branches: # Only run on main
-      - main
+      - master
       - release-please-action # For testing the action
 jobs:
   release-please:
@@ -19,7 +19,7 @@ jobs:
           version-file: "lib/rfuse/version.rb"
           bump-minor-pre-major: true
           default-branch: ${{ github.ref_name }} # ie raise PRs to the branch we are running against
-          bootstrap-sha: 4941bdd34f4724a148d4d83ff91431b50f7c7411
+          bootstrap-sha: 1dcfdb51b0c009f0435283a7ece2e975a9db775f
       - run: echo "${JSON}"
         env:
           JSON: ${{ toJSON(steps.rp) }}
@@ -30,7 +30,7 @@ jobs:
     runs-on: ubuntu-latest
     if: ${{fromJSON(needs.release-please.outputs.json).release_created}}
     steps:
-      - uses: actions/checkout@v3 # TODO: when we protect main, we'll need pass a PAT secret that allows direct push
+      - uses: actions/checkout@v7 # TODO: when we protect main, we'll need pass a PAT secret that allows direct push
       - name: Patch Bump
         run: ".github/scripts/patch_bump.sh ${FROM_VERSION} ${VERSION_FILE}"
         env:
