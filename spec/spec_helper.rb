@@ -54,22 +54,12 @@ module RFuseHelper
       result.should be_success
     end
 
-    # From a forked child, wait until the fuse loop has answered a request.
+    # From a forked child, block until the fuse loop has answered a request.
     # The loop's signal traps are installed before it processes requests, so it is then safe to signal it.
-    #
-    # File.stat blocks until the loop answers (or the filesystem is unmounted), so it runs in a thread with a timeout.
-    # On timeout we return anyway: the caller's signal may then get the default action and fail the test,
-    # but not signalling at all would leave the parent's loop running forever.
-    def wait_for_fuse(mnt, timeout: 10)
-        waiter = Thread.new do
-            File.stat(mnt)
-        rescue SystemCallError
-            # any response will do
-        end
-        return true if waiter.join(timeout)
-
-        warn "wait_for_fuse: no response from #{mnt} within #{timeout}s"
-        false
+    def wait_for_fuse(mnt)
+        File.stat(mnt)
+    rescue SystemCallError
+        # any response will do
     end
 
     def fusermount(mnt)
