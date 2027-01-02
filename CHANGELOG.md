@@ -1,5 +1,13 @@
 # Changelog
 
+## [2.1.1](https://github.com/lwoggardner/rfuse/compare/v2.1.0...v2.1.1) (2027-01-02)
+
+
+### Bug Fixes
+
+* ignore return values of void callbacks as legacy rfuse did ([#16](https://github.com/lwoggardner/rfuse/issues/16)) ([fcc96c2](https://github.com/lwoggardner/rfuse/commit/fcc96c24d99e27d82c74fea8eeee9ed743652f56))
+* setxattr passes exactly size bytes of the value ([#19](https://github.com/lwoggardner/rfuse/issues/19)) ([c3ddc08](https://github.com/lwoggardner/rfuse/commit/c3ddc08290ce9e94d58ba7d5ff594f1fe46440c9))
+
 ## [2.1.0](https://github.com/lwoggardner/rfuse/compare/v2.0.0...v2.1.0) (2027-01-01)
 
 
