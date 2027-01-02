@@ -92,8 +92,9 @@ module RFuse
         0
       end
 
-      def setxattr(ctx, path, name, value, _size, flags)
-        super(ctx, path, name, value, FFI::Libfuse::XAttr.to_h[flags] || 0)
+      def setxattr(ctx, path, name, value, size, flags)
+        # value is a pointer to size bytes, not NUL-terminated
+        super(ctx, path, name, value.read_bytes(size), FFI::Libfuse::XAttr.to_h[flags] || 0)
         0
       end
 
