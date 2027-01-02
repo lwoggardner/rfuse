@@ -23,6 +23,7 @@ jobs:
         fuse_pkg: ['fuse','fuse3']
 
     runs-on: ${{ matrix.os }}
+    timeout-minutes: 15 # a hung fuse loop or spec fails the job instead of running for 6 hours
     env:
       TERM: color # Pretty spec output
       GIT_REF: ${{ inputs.ref || github.ref }}
